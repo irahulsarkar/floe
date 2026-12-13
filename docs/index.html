@@ -19,33 +19,38 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Floe", "description": "Build native desktop apps with Go (Golang) and XAML. WinUI 3 on Windows, typed C# bindings, no web view. An alternative to web-based Go GUI frameworks.", "url": "https://irahulsarkar.github.io/floe/", "codeRepository": "https://github.com/irahulsarkar/floe", "programmingLanguage": ["Go", "C#"], "runtimePlatform": ["Windows", "Linux", "macOS"], "image": "https://irahulsarkar.github.io/floe/assets/brand/floe-512.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Floe", "description": "Build native desktop apps with Go (Golang) and XAML. WinUI 3 on Windows, typed C# bindings, no web view. An alternative to web-based Go GUI frameworks.", "url": "https://irahulsarkar.github.io/floe/", "author": {"@type": "Person", "name": "irahulsarkar", "url": "https://github.com/irahulsarkar"}, "codeRepository": "https://github.com/irahulsarkar/floe", "programmingLanguage": ["Go", "C#"], "runtimePlatform": ["Windows", "Linux", "macOS"], "image": "https://irahulsarkar.github.io/floe/assets/brand/floe-512.png"}</script>
 </head>
 <body>
   <header class="top">
     <a class="brand" href="./"><img src="assets/brand/floe.svg" alt="" width="28" height="28"> Floe</a>
-    <nav><a href="getting-started.html">Docs</a><a href="go-api.html">API</a><a href="platforms.html">Platforms</a><a href="llms.txt">llms.txt</a></nav>
+    <nav><a href="getting-started.html">Docs</a><a href="go-api.html">API</a><a href="platforms.html">Platforms</a><a href="llms.txt">llms.txt</a><a href="https://github.com/irahulsarkar/floe">GitHub</a></nav>
     <button class="icon" id="theme" aria-label="Switch light or dark">◐</button>
   </header>
 
   <section class="hero">
-    <span class="badge">Pre-release · tested on Windows, early on Linux and macOS</span>
     <h1>Build <span>native desktop apps</span> with&nbsp;Go</h1>
     <p>Your logic in Go, your interface in real XAML controls, and typed calls between them. No web view and no open port.</p>
     <a class="button primary" href="getting-started.html">Get started</a>
-    <a class="button" href="architecture.html">How it works</a>
+    <a class="button" href="#how">See how it works</a>
   </section>
 
 
+  <section class="section" id="how">
+    <h2>How Floe works</h2>
+    <p class="lead-center">Two processes, two private pipes. Pick a scenario and follow a message from one side to the other.</p>
+    <div data-flow></div>
+  </section>
+
   <section class="section">
     <h2>Why Floe</h2>
-    <div class="cards">
-      <div class="card"><h3>Native controls</h3><p>WinUI 3 on Windows. Uno Platform's renderer draws them on Linux and macOS. Linux and macOS support is early.</p></div>
-      <div class="card"><h3>Typed bindings</h3><p>Exported Go methods become async C# methods, with records for your structs.</p></div>
-      <div class="card"><h3>Events both ways</h3><p>Send from Go to the UI or back, with cancellation and structured errors.</p></div>
-      <div class="card"><h3>Windows and dialogs</h3><p>Open windows and ask the user questions from Go code.</p></div>
-      <div class="card"><h3>Reload as you type</h3><p><code>floe dev</code> swaps the backend under the open window.</p></div>
-      <div class="card"><h3>No port to guard</h3><p>The UI and backend talk over private pipes between the two processes.</p></div>
+    <div class="columns">
+      <div><h3>Native controls</h3><p>WinUI 3 on Windows. Uno Platform's renderer draws them on Linux and macOS. Linux and macOS support is early.</p></div>
+      <div><h3>Typed bindings</h3><p>Exported Go methods become async C# methods, with records for your structs.</p></div>
+      <div><h3>Events both ways</h3><p>Send from Go to the UI or back, with cancellation and structured errors.</p></div>
+      <div><h3>Windows and dialogs</h3><p>Open windows and ask the user questions from Go code.</p></div>
+      <div><h3>Reload as you type</h3><p><code>floe dev</code> swaps the backend under the open window.</p></div>
+      <div><h3>No port to guard</h3><p>The UI and backend talk over private pipes between the two processes.</p></div>
     </div>
   </section>
 
@@ -77,6 +82,82 @@ catch (FloeException e) when (e.Code == "name_required")
   </section>
 
   <section class="section">
+    <h2>The life of an application</h2>
+    <ol class="timeline">
+      <li><b>Window opens</b><span>The UI appears at once, with a progress ring.</span></li>
+      <li><b>Backend starts</b><span>The UI launches your Go program as its child.</span></li>
+      <li><b>OnStartup</b><span>Open databases and run migrations. An error is shown to the person.</span></li>
+      <li><b>Ready</b><span>The backend announces its protocol version, then your page loads.</span></li>
+      <li><b>Working</b><span>Calls run concurrently; events flow both ways.</span></li>
+      <li><b>Close</b><span>Go may veto it. Running calls get 5 seconds, child processes end, OnShutdown runs.</span></li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <h2>What is in the box</h2>
+    <div class="columns">
+      <div><h3><a href="go-api.html">Go runtime</a></h3><p>Lifecycle hooks, method binding, structured errors, panic recovery, cancellation and an in-process <code>http.Handler</code>.</p></div>
+      <div><h3><a href="csharp-ui.html">C# runtime</a></h3><p><code>FloeBackend</code> starts and supervises the backend, delivers events on the UI thread and can restart it.</p></div>
+      <div><h3><a href="go-api.html#windows">Windows</a></h3><p>Open, title, resize, minimise, maximise, focus and close windows from Go.</p></div>
+      <div><h3><a href="go-api.html#dialogs">Dialogs</a></h3><p>Message, open file, save file and folder pickers, called from Go.</p></div>
+      <div><h3><a href="go-api.html#child-processes">Child processes</a></h3><p>Start tools, read their output line by line, and have them end with your app.</p></div>
+      <div><h3><a href="cli.html">Command line</a></h3><p><code>init</code>, <code>generate</code>, <code>dev</code>, <code>build</code> and <code>doctor</code>.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>From empty folder to packaged app</h2>
+    <ol class="timeline">
+      <li><b>floe init</b><span>Creates a Go backend, a XAML frontend and notes for AI agents.</span></li>
+      <li><b>Write Go</b><span>Exported methods on a bound struct are your API.</span></li>
+      <li><b>floe generate</b><span>Writes the typed C# client and records.</span></li>
+      <li><b>floe dev</b><span>Swaps the backend under the open window as you save.</span></li>
+      <li><b>floe build</b><span>Produces a self-contained folder for the target you choose.</span></li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <h2>One simple wire format</h2>
+    <p class="lead-center">Every message is one frame. <a href="protocol.html">Read the protocol.</a></p>
+    <div class="frame">
+      <div><b>4 bytes</b><span>header length</span></div>
+      <div><b>4 bytes</b><span>body length</span></div>
+      <div><b>JSON header</b><span>type, id, method</span></div>
+      <div><b>Body</b><span>arguments, result, event or raw bytes</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Security model</h2>
+    <div class="columns">
+      <div><h3>Nothing listens</h3><p>No port and no socket. The pipes belong to the UI and its child process.</p></div>
+      <div><h3>Only bound methods</h3><p>The UI can reach what you pass to <code>Bind</code>, and event and HTTP handlers you register. Anything bound is callable, so bind with care.</p></div>
+      <div><h3>Bounded input</h3><p>Frame sizes are limited, argument counts and types are checked, and a panic does not end the app.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Floe, Wails and Electron</h2>
+    <table class="wide-table">
+      <tr><th></th><th>Floe</th><th>Wails</th><th>Electron</th></tr>
+      <tr><th>Backend</th><td>Go</td><td>Go</td><td>JavaScript (Node.js)</td></tr>
+      <tr><th>Interface</th><td>XAML controls</td><td>HTML in the system web view</td><td>HTML in bundled Chromium</td></tr>
+      <tr><th>UI written in</th><td>XAML and C#</td><td>Web technologies</td><td>Web technologies</td></tr>
+      <tr><th>Maturity</th><td>Pre-release</td><td>Established</td><td>Established</td></tr>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>Questions</h2>
+    <details><summary>Do I need to know C#?</summary><p>Yes, a little. Screens are XAML with C# event handlers. Your logic stays in Go.</p></details>
+    <details><summary>Does it use a web view?</summary><p>No. There is no browser engine in a Floe application.</p></details>
+    <details><summary>Which platforms work?</summary><p>Windows x64 is built and used. Linux has run under WSL. macOS builds and starts in automated checks, but nobody has used it there. See <a href="platforms.html">platform support</a>.</p></details>
+    <details><summary>Are the controls native on Linux and macOS?</summary><p>No. Uno Platform draws the XAML controls itself there. They are not GTK or SwiftUI controls.</p></details>
+    <details><summary>Is there an installer or code signing?</summary><p>Not yet. <code>floe build</code> produces a folder, or an app bundle for macOS.</p></details>
+    <details><summary>Can I use it in production?</summary><p>Treat it as early software: the API may change, there is no tagged release and no license file yet.</p></details>
+  </section>
+
+  <section class="section">
     <h2>Start a project</h2>
 <pre><code>git clone https://github.com/irahulsarkar/floe.git &amp;&amp; cd floe
 go build -o bin/floe.exe ./cmd/floe
@@ -84,7 +165,8 @@ bin/floe init Inventory -dir ../Inventory
 cd ../Inventory &amp;&amp; ../floe/bin/floe dev</code></pre>
   </section>
 
-  <footer>Floe · <a href="getting-started.html">Documentation</a> · <a href="llms.txt">For AI agents</a> · <a href="https://github.com/irahulsarkar/floe">GitHub</a></footer>
+  <footer>Floe · <a href="getting-started.html">Documentation</a> · <a href="llms.txt">For AI agents</a> · <a href="https://github.com/irahulsarkar/floe">GitHub</a><br>Created by <a href="https://github.com/irahulsarkar" rel="author">@irahulsarkar</a></footer>
+  <script src="assets/flow.js"></script>
   <script src="assets/site.js"></script>
 </body>
 </html>

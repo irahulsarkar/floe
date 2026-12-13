@@ -91,7 +91,7 @@ Open a new terminal afterwards, so the new programs are found.
 
 ### Step 3: Fetch Floe
 
-Put it somewhere permanent, not in a temporary folder. While the repository is private, the person must be signed in to GitHub with access to it (`gh auth login`). If cloning fails for that reason, say so and stop.
+Put it somewhere permanent, not in a temporary folder.
 
 ```sh
 git clone https://github.com/irahulsarkar/floe.git
@@ -184,3 +184,7 @@ Floe is pre-release: there is no tagged version and the API may change. No licen
 go test ./...
 dotnet test dotnet/Floe.Runtime.Tests
 ```
+
+## Author
+
+Created by [@irahulsarkar](https://github.com/irahulsarkar).
