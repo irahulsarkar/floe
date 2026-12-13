@@ -240,6 +240,10 @@ func (g *generator) record(t reflect.Type) string {
 	if name == "" {
 		name = "Anonymous"
 	}
+	// A record must not hide a type the generated code itself uses.
+	if reserved[name] {
+		name += "Record"
+	}
 	base := name
 	if g.taken[name] {
 		name = exported(filepath.Base(t.PkgPath())) + base
@@ -313,6 +317,12 @@ func exported(s string) string {
 		out = "N" + out
 	}
 	return out
+}
+
+// reserved are the .NET and floe names the generated file refers to.
+var reserved = map[string]bool{
+	"Array": true, "CancellationToken": true, "DateTimeOffset": true, "Dictionary": true, "FloeBackend": true,
+	"JsonElement": true, "JsonPropertyName": true, "List": true, "Task": true,
 }
 
 var keywords = map[string]bool{}
