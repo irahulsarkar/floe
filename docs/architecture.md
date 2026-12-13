@@ -1,5 +1,6 @@
 ---
-title: Architecture
+title: "How Floe connects Go to a native UI"
+description: "Floe architecture: a Go backend process and a C# XAML interface talking over private pipes."
 ---
 # Architecture
 

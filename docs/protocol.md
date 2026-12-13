@@ -1,5 +1,6 @@
 ---
-title: Wire protocol
+title: "Floe wire protocol"
+description: "The frame format Floe uses between the Go backend and the native UI."
 ---
 # Wire protocol, version 1
 

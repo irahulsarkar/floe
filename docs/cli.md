@@ -1,5 +1,6 @@
 ---
-title: Command line
+title: "floe command line reference"
+description: "floe init, generate, dev, build and doctor: hot reload, debugging and targets."
 ---
 # The `floe` command
 

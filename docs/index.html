@@ -3,12 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Floe: build native desktop apps with Go</title>
+  <title>Floe: Go desktop app framework with native WinUI 3 UI</title>
   <link rel="icon" type="image/svg+xml" href="assets/brand/floe.svg">
   <link rel="apple-touch-icon" href="assets/brand/floe-180.png">
-  <meta name="description" content="Desktop applications with a Go backend and a XAML user interface. No web view.">
+  <meta name="description" content="Build native desktop apps with Go (Golang) and XAML. WinUI 3 on Windows, typed C# bindings, no web view. An alternative to web-based Go GUI frameworks.">
   <link rel="stylesheet" href="assets/style.css">
   <script>document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+  <link rel="canonical" href="https://irahulsarkar.github.io/floe/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Floe">
+  <meta property="og:title" content="Floe: Go desktop app framework with native WinUI 3 UI">
+  <meta property="og:description" content="Build native desktop apps with Go (Golang) and XAML. WinUI 3 on Windows, typed C# bindings, no web view. An alternative to web-based Go GUI frameworks.">
+  <meta property="og:url" content="https://irahulsarkar.github.io/floe/">
+  <meta property="og:image" content="https://irahulsarkar.github.io/floe/assets/brand/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Floe", "description": "Build native desktop apps with Go (Golang) and XAML. WinUI 3 on Windows, typed C# bindings, no web view. An alternative to web-based Go GUI frameworks.", "url": "https://irahulsarkar.github.io/floe/", "codeRepository": "https://github.com/irahulsarkar/floe", "programmingLanguage": ["Go", "C#"], "runtimePlatform": ["Windows", "Linux", "macOS"], "image": "https://irahulsarkar.github.io/floe/assets/brand/floe-512.png"}</script>
 </head>
 <body>
   <header class="top">
@@ -18,19 +29,18 @@
   </header>
 
   <section class="hero">
-    <span class="badge">Pre-release · tested on Windows, early on Linux</span>
+    <span class="badge">Pre-release · tested on Windows, early on Linux and macOS</span>
     <h1>Build <span>native desktop apps</span> with&nbsp;Go</h1>
     <p>Your logic in Go, your interface in real XAML controls, and typed calls between them. No web view and no open port.</p>
     <a class="button primary" href="getting-started.html">Get started</a>
     <a class="button" href="architecture.html">How it works</a>
   </section>
 
-  <section class="section"><img class="shot" src="assets/dialog.png" width="960" height="502" alt="A Floe application on Windows showing a confirmation dialog opened from Go"></section>
 
   <section class="section">
     <h2>Why Floe</h2>
     <div class="cards">
-      <div class="card"><h3>Native controls</h3><p>WinUI 3 on Windows. Uno Platform's renderer draws them on Linux and macOS. Linux is early; macOS is untried.</p></div>
+      <div class="card"><h3>Native controls</h3><p>WinUI 3 on Windows. Uno Platform's renderer draws them on Linux and macOS. Linux and macOS support is early.</p></div>
       <div class="card"><h3>Typed bindings</h3><p>Exported Go methods become async C# methods, with records for your structs.</p></div>
       <div class="card"><h3>Events both ways</h3><p>Send from Go to the UI or back, with cancellation and structured errors.</p></div>
       <div class="card"><h3>Windows and dialogs</h3><p>Open windows and ask the user questions from Go code.</p></div>

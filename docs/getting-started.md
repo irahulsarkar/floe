@@ -1,5 +1,6 @@
 ---
-title: Getting started
+title: "Install Floe and create a Go desktop app"
+description: "Install Floe, create a desktop application with Go and XAML, and run it step by step."
 ---
 # Getting started
 

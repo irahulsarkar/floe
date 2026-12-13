@@ -1,5 +1,7 @@
 title: Floe
 description: Native desktop applications with a Go backend and a XAML UI
+# llms.txt is for tools, not a page to restyle.
+include: [llms.txt]
 defaults:
   - scope: { path: "" }
     values: { layout: default }

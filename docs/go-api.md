@@ -1,5 +1,6 @@
 ---
-title: Go API
+title: "Floe Go API reference"
+description: "Go bindings, events, windows, native dialogs, child processes and type mapping in Floe."
 ---
 {% raw %}
 # Go API (package `floe`)

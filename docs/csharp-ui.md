@@ -1,5 +1,6 @@
 ---
-title: C# UI
+title: "Build the XAML interface in C#"
+description: "Use WinUI 3 XAML with a Go backend: FloeBackend, generated clients, windows and dialogs."
 ---
 # The C# side
 

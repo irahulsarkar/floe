@@ -1,5 +1,6 @@
 ---
-title: Packaging
+title: "Package a Go desktop app"
+description: "Package Floe applications for Windows, Linux and macOS as self-contained folders."
 ---
 # Packaging
 
