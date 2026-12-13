@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | default: site.title }} · {{ site.title }}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/brand/floe.svg' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/brand/floe-180.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  <script>document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+  <header class="top">
+    <button class="icon" id="menu" aria-label="Menu">☰</button>
+    <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/brand/floe.svg' | relative_url }}" alt="" width="28" height="28"> Floe</a>
+    <nav><a href="{{ '/getting-started.html' | relative_url }}">Docs</a><a href="{{ '/go-api.html' | relative_url }}">API</a><a href="{{ '/llms.txt' | relative_url }}">llms.txt</a></nav>
+    <button class="icon" id="theme" aria-label="Switch light or dark">◐</button>
+  </header>
+  <div class="docs">
+    <aside class="side">
+      <input id="search" type="search" placeholder="Search docs" aria-label="Search docs">
+      {% for group in site.data.nav %}
+      <h4>{{ group.title }}</h4>
+      {% for item in group.pages %}<a href="{{ item.url | relative_url }}"{% if page.url == item.url %} class="active"{% endif %}>{{ item.title }}</a>
+      {% endfor %}{% endfor %}
+    </aside>
+    <main class="content">
+      {{ content }}
+      {% assign flat = "" | split: "" %}{% for group in site.data.nav %}{% assign flat = flat | concat: group.pages %}{% endfor %}
+      <div class="pager">
+      {% for item in flat %}{% if item.url == page.url %}
+        {% unless forloop.first %}{% assign i = forloop.index0 | minus: 1 %}<a href="{{ flat[i].url | relative_url }}">← {{ flat[i].title }}</a>{% endunless %}
+        {% unless forloop.last %}<a class="next" href="{{ flat[forloop.index].url | relative_url }}">{{ flat[forloop.index].title }} →</a>{% endunless %}
+      {% endif %}{% endfor %}
+      </div>
+    </main>
+    <nav class="toc"><h4>On this page</h4><div></div></nav>
+  </div>
+  <script src="{{ '/assets/site.js' | relative_url }}"></script>
+</body>
+</html>

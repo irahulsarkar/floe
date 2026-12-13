@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Attach to Go backend (run `floe dev -debug` first)",
+      "type": "go",
+      "request": "attach",
+      "mode": "local",
+      "processId": "backend"
+    },
+    {
+      "name": "Attach to C# UI",
+      "type": "coreclr",
+      "request": "attach",
+      "processName": "Hello.exe"
+    }
+  ]
+}

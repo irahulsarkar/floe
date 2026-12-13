@@ -1,0 +1,30 @@
+<Project Sdk="Uno.Sdk">
+  <PropertyGroup>
+    <!-- Windows builds real WinUI 3; the desktop target draws the same XAML on Windows, macOS and Linux. -->
+    <TargetFrameworks>net10.0-desktop</TargetFrameworks>
+    <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">net10.0-windows10.0.26100;net10.0-desktop</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <UnoSingleProject>true</UnoSingleProject>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationTitle>[[.Name]]</ApplicationTitle>
+    <ApplicationId>com.example.[[.Lower]]</ApplicationId>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0-windows10.0.26100'">
+    <!-- A plain .exe: no MSIX, and nothing for the user to install first. -->
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="[[.FloeFromFrontend]]/dotnet/Floe.Runtime/Floe.Runtime.csproj" />
+    <!-- Windows, dialogs and lifecycle: compiled into the application so it uses its XAML framework. -->
+    <Compile Include="[[.FloeFromFrontend]]/dotnet/Floe.Desktop/*.cs" LinkBase="Floe" />
+  </ItemGroup>
+
+  <!-- The Go program built by `floe dev`, beside the application. `floe build` adds its own. -->
+  <ItemGroup Condition="'$(FloeSkipBackend)' != 'true'">
+    <Content Include="..\backend\bin\*" Link="backend\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

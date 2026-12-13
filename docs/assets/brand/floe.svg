@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Floe">
+  <!-- the slab: top, then side -->
+  <path fill="#ececec" d="M62 140 130 72H454L386 140Z"/>
+  <path fill="#d4d4d4" d="M386 140 454 72V366L386 434Z"/>
+  <!-- face -->
+  <path fill="#fff" d="M62 140H386V434H96L62 400Z"/>
+  <!-- outline and edges share their corners -->
+  <path fill="none" stroke="#000" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"
+        d="M62 140 130 72H454V366L386 434H96L62 400ZM62 140H386V434M386 140 454 72"/>
+  <!-- F, its corners cut like broken ice -->
+  <path d="M138 194H318L296 248H204V268H282L262 320H204V384L138 366Z"/>
+</svg>

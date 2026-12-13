@@ -1,0 +1,30 @@
+# Floe
+
+> Desktop framework: Go backend + C#/XAML UI (WinUI 3 on Windows, Uno Skia elsewhere). The UI runs the backend as a child process over stdin/stdout. Pre-release; only Windows x64 WinUI 3 has been run.
+
+## Project layout
+floe.json, backend/ (Go), frontend/ (XAML, C#), frontend/Generated/Backend.g.cs (never edit).
+
+## Commands
+floe init <Name> | floe generate | floe dev [-debug] [-trace] | floe build [-target rid] [-skia] | floe doctor
+
+## Rules when writing Floe applications
+1. Put logic in Go. Bind a struct pointer: app.Bind(&Service{}).
+2. Methods: optional context.Context first; return nothing, T, error, or (T, error).
+3. After changing Go signatures run `floe generate`, then call services.Service.MethodAsync(...) in C#.
+4. Never write to stdout from Go except through the framework; log to stderr.
+5. Return &floe.Error{Code, Message} for failures the UI branches on; catch FloeException in C#.
+6. Window/dialog calls fail with floe.ErrNoUI inside OnStartup.
+7. Dispose backend.On subscriptions when a page unloads, and reload data on backend.Reloaded.
+8. Persist state on disk: the backend process is replaced on reload.
+9. There is no tray, notification, clipboard, printing or web API. Do not invent one.
+10. The `ui` Go package is experimental and renders nothing; write UI in XAML.
+
+## Docs
+- [Getting started](getting-started.html)
+- [Go API](go-api.html)
+- [C# UI](csharp-ui.html)
+- [CLI](cli.html)
+- [Packaging](packaging.html)
+- [Platform support](platforms.html)
+- [Protocol](protocol.html)

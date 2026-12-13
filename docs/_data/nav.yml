@@ -1,0 +1,14 @@
+- title: Getting started
+  pages:
+    - { title: Installation, url: /getting-started.html }
+    - { title: Architecture, url: /architecture.html }
+- title: Guides
+  pages:
+    - { title: C# user interface, url: /csharp-ui.html }
+    - { title: Packaging, url: /packaging.html }
+- title: Reference
+  pages:
+    - { title: Go API, url: /go-api.html }
+    - { title: Command line, url: /cli.html }
+    - { title: Wire protocol, url: /protocol.html }
+    - { title: Platform support, url: /platforms.html }

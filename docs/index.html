@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Floe: build native desktop apps with Go</title>
+  <link rel="icon" type="image/svg+xml" href="assets/brand/floe.svg">
+  <link rel="apple-touch-icon" href="assets/brand/floe-180.png">
+  <meta name="description" content="Desktop applications with a Go backend and a XAML user interface. No web view.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./"><img src="assets/brand/floe.svg" alt="" width="28" height="28"> Floe</a>
+    <nav><a href="getting-started.html">Docs</a><a href="go-api.html">API</a><a href="platforms.html">Platforms</a><a href="llms.txt">llms.txt</a></nav>
+    <button class="icon" id="theme" aria-label="Switch light or dark">◐</button>
+  </header>
+
+  <section class="hero">
+    <span class="badge">Pre-release · run so far on Windows x64 only</span>
+    <h1>Build <span>native desktop apps</span> with&nbsp;Go</h1>
+    <p>Your logic in Go, your interface in real XAML controls, and typed calls between them. No web view and no open port.</p>
+    <a class="button primary" href="getting-started.html">Get started</a>
+    <a class="button" href="architecture.html">How it works</a>
+  </section>
+
+  <section class="section"><img class="shot" src="assets/dialog.png" width="960" height="502" alt="A Floe application on Windows showing a confirmation dialog opened from Go"></section>
+
+  <section class="section">
+    <h2>Why Floe</h2>
+    <div class="cards">
+      <div class="card"><h3>Native controls</h3><p>WinUI 3 on Windows. Uno Platform's renderer is the target for Linux and macOS, not yet tried there.</p></div>
+      <div class="card"><h3>Typed bindings</h3><p>Exported Go methods become async C# methods, with records for your structs.</p></div>
+      <div class="card"><h3>Events both ways</h3><p>Send from Go to the UI or back, with cancellation and structured errors.</p></div>
+      <div class="card"><h3>Windows and dialogs</h3><p>Open windows and ask the user questions from Go code.</p></div>
+      <div class="card"><h3>Reload as you type</h3><p><code>floe dev</code> swaps the backend under the open window.</p></div>
+      <div class="card"><h3>No port to guard</h3><p>The UI and backend talk over private pipes between the two processes.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Write Go, call it from C#</h2>
+    <div class="split">
+      <div><h3>backend/greeter.go</h3>
+<pre><code>type Greeter struct{}
+
+func (*Greeter) Greet(name string) (string, error) {
+	if name == "" {
+		return "", &amp;floe.Error{
+			Code: "name_required", Message: "Type your name.",
+		}
+	}
+	return "Hello, " + name, nil
+}</code></pre></div>
+      <div><h3>frontend/MainPage.xaml.cs</h3>
+<pre><code>try
+{
+    // Generated from the Go code above.
+    Result.Text = await services.Greeter.GreetAsync(Name.Text);
+}
+catch (FloeException e) when (e.Code == "name_required")
+{
+    Result.Text = e.Message;
+}</code></pre></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Start a project</h2>
+<pre><code>git clone &lt;this repository&gt; floe &amp;&amp; cd floe
+go build -o bin/floe.exe ./cmd/floe
+bin/floe init Inventory -dir ../Inventory
+cd ../Inventory &amp;&amp; ../floe/bin/floe dev</code></pre>
+  </section>
+
+  <footer>Floe · <a href="getting-started.html">Documentation</a> · <a href="llms.txt">For AI agents</a></footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>
