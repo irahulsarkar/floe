@@ -1,0 +1,53 @@
+# Builds the example application on macOS and checks that it starts. Floe has not been tried on a Mac by hand.
+name: macOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    # macOS minutes are costly on private repositories: run only when code changes.
+    paths-ignore: ["docs/**", "**.md"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest # Apple silicon
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Go tests
+        run: go test ./...
+      - name: .NET runtime tests
+        run: dotnet test dotnet/Floe.Runtime.Tests
+
+      - name: Package the example
+        run: |
+          go build -o bin/floe ./cmd/floe
+          cd examples/hello
+          ../../bin/floe build -target osx-arm64
+
+      - name: Start it
+        working-directory: examples/hello/dist/osx-arm64/Hello.app/Contents/MacOS
+        run: |
+          ./Hello > "$RUNNER_TEMP/app.log" 2>&1 &
+          app=$!
+          sleep 30
+          cat "$RUNNER_TEMP/app.log"
+          kill -0 $app || { echo "the application exited"; exit 1; }
+          pgrep -f 'MacOS/backend/backend' || { echo "the backend is not running"; kill $app; exit 1; }
+          kill $app
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Hello-osx-arm64
+          path: examples/hello/dist/osx-arm64

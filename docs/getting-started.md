@@ -13,7 +13,7 @@ title: Getting started
 There are no released binaries or a published module yet, so work from a clone:
 
 ```sh
-git clone <this repository> floe
+git clone https://github.com/irahulsarkar/floe.git
 cd floe
 go build -o bin/floe ./cmd/floe      # use bin/floe.exe on Windows
 bin/floe doctor

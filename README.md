@@ -25,7 +25,7 @@ var message = await services.Greeter.GreetAsync("Ada");   // generated from the 
 Needs Go 1.26+ and the .NET 10 SDK.
 
 ```sh
-git clone <this repository> floe && cd floe
+git clone https://github.com/irahulsarkar/floe.git && cd floe
 go build -o bin/floe ./cmd/floe      # bin/floe.exe on Windows
 bin/floe doctor
 bin/floe init Inventory -dir ../Inventory
