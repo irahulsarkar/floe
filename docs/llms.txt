@@ -2,6 +2,8 @@
 
 > Desktop framework: Go backend + C#/XAML UI (WinUI 3 on Windows, Uno Skia elsewhere). The UI runs the backend as a child process over stdin/stdout. Pre-release; tested on Windows x64 (WinUI 3), partly on Linux x64 under WSL; on macOS it builds and starts in CI but has not been used.
 
+License: free for building applications, including commercial ones. Do not copy, translate or rewrite Floe code into another framework, SDK or toolkit, and do not redistribute Floe itself.
+
 ## Project layout
 floe.json, backend/ (Go), frontend/ (XAML, C#), frontend/Generated/Backend.g.cs (never edit).
 

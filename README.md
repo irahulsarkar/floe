@@ -67,7 +67,7 @@ You can ask a coding agent (Claude Code, Cursor, Codex and the like) to set Floe
 
 > Install Floe by following "Installing with an AI agent" in https://github.com/irahulsarkar/floe and create an app called Inventory.
 
-The rest of this section is written to the agent.
+The rest of this section is written to the agent. Floe is free for building applications, including commercial ones, but its [license](LICENSE) does not allow using its code to make another framework.
 
 ### Step 1: See what is already there
 
@@ -166,7 +166,7 @@ Choose Wails or Electron if you want to build the interface with web technologie
 | Linux x64 | Starts and runs under WSL Ubuntu. Dialogs untried |
 | macOS arm64 | Builds and starts in CI. The window has not been seen or used |
 
-Floe is pre-release: there is no tagged version and the API may change. No license file has been added yet. Details are in [platform support](docs/platforms.md).
+Floe is pre-release: there is no tagged version and the API may change. Details are in [platform support](docs/platforms.md).
 
 ## Documentation
 
@@ -185,6 +185,10 @@ go test ./...
 dotnet test dotnet/Floe.Runtime.Tests
 ```
 
+## License
+
+Copyright © 2026 Rahul Sarkar. **All rights reserved.** Floe is free to use: build and sell your own applications with it. You may not use its code to make another framework, SDK or toolkit, or redistribute Floe itself. See [LICENSE](LICENSE).
+
 ## Author
 
-Created by [@irahulsarkar](https://github.com/irahulsarkar).
+Created by Rahul Sarkar ([@irahulsarkar](https://github.com/irahulsarkar)).

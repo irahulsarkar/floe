@@ -22,6 +22,7 @@ cd examples/hello && ../../bin/floe build      # compiles the WinUI application
 ```
 
 ## Rules
+- Floe is under its own license (LICENSE): its code must not be copied into another framework.
 - The backend's standard output carries the protocol. Never write to it directly.
 - Do not claim a platform works unless it was built and run there.
 - `Generated/Backend.g.cs` is written by `floe generate`; never edit it.

@@ -1,0 +1,52 @@
+Floe License
+
+Copyright (c) 2026 Rahul Sarkar (https://github.com/irahulsarkar). All rights reserved.
+
+Floe is free to use as a tool. It may not be used to make another framework.
+
+"Floe" means this software: its source code, command line tool, runtimes,
+templates, documentation, website, name, logo and icons.
+"Application" means a program you build with Floe that does something of its own
+for its users. A framework, SDK, toolkit, library or code generator meant for
+other people to build programs with is not an Application.
+
+1. What you may do, free of charge
+   a. Use Floe to build Applications, for any purpose, including commercial ones.
+   b. Ship, sell and host your Applications, including the parts of Floe that
+      must be inside them to run, such as the Go package, the .NET runtime and
+      the generated code.
+   c. Use and change the files that "floe init" and "floe generate" create for
+      your project. They are yours, apart from the parts of Floe within them.
+   d. Change your own copy of Floe as your Applications need.
+
+2. What you may not do without prior written permission
+   a. Use Floe's code, in whole or in part, including translated or rewritten
+      versions of it, to create a framework, SDK, toolkit or similar product.
+   b. Distribute, sublicense or sell Floe itself, changed or unchanged, other
+      than inside an Application.
+   c. Remove or alter any copyright or license notice in Floe.
+   d. Use the name "Floe" or its logo for other software, or in a way that
+      suggests the copyright holder endorses your Application.
+
+3. Your own work
+   This license claims no rights in the code you write for your Applications.
+
+4. Other people's software
+   Third-party components, such as Go, .NET, the Windows App SDK and Uno
+   Platform, remain under their own licenses.
+
+5. Contributions
+   By submitting a contribution you give the copyright holder a perpetual,
+   worldwide, royalty-free and irrevocable right to use, change, relicense and
+   distribute it.
+
+6. Termination
+   Any breach ends your rights under this license at once.
+
+7. No warranty and no liability
+   FLOE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. TO THE FULL EXTENT THE
+   LAW ALLOWS, THE COPYRIGHT HOLDER IS NOT LIABLE FOR ANY CLAIM, LOSS OR DAMAGE
+   ARISING FROM FLOE OR ITS USE.
+
+Rights that GitHub's Terms of Service give other GitHub users (viewing and
+forking on GitHub) are not affected. All other rights are reserved.
