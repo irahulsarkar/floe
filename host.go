@@ -23,7 +23,7 @@ type hostAnswer struct {
 
 // On listens for an event sent by the UI. Handlers run one at a time, in the order the events arrived.
 //
-// The UI runtime itself sends "floe.ready", "floe.window.closed" and "floe.window.focused".
+// The UI runtime itself sends "floe.window.closed" and "floe.window.focused" (on a change of focus, not at start-up).
 func (a *App) On(name string, fn func(payload json.RawMessage)) {
 	a.mu.Lock()
 	defer a.mu.Unlock()

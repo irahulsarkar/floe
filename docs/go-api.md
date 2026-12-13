@@ -45,7 +45,7 @@ paths, err := app.OpenFiles(ctx, floe.FileDialog{Multiple: true, Filters: []floe
 path, err := app.SaveFile(ctx, floe.FileDialog{FileName: "report.csv"})
 dir, err := app.PickFolder(ctx, floe.FileDialog{})
 ```
-A cancelled file dialog returns an empty result and no error. A message dialog takes up to three buttons; dismissing it returns the last one.
+A cancelled file dialog returns an empty result and no error. On Windows, `SaveFile` creates an empty file at the chosen path. A message dialog takes up to three buttons; dismissing it returns the last one.
 
 Window and dialog calls return `floe.ErrNoUI` before the application is ready, including inside `OnStartup`.
 

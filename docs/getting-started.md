@@ -52,6 +52,6 @@ long n = await _services.Greeter.CountAsync();
 ```
 
 ## Troubleshooting
-- **`UNOB0019: The DevServer package is intended for development builds only`** on the first `floe build` of a fresh checkout: run `floe build` again. This is a known issue.
+- **`UNOB0019: The DevServer package is intended for development builds only`** during `floe build`: run it again. This was seen once, on a first build with the project open in an editor, and has not been reproduced.
 - **"this is the backend of …; start it through its user interface"**: the Go program was run by hand. Use `floe dev`.
 - **The window shows an error instead of your page**: it includes the backend's last lines of standard error.

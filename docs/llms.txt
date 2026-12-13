@@ -1,6 +1,6 @@
 # Floe
 
-> Desktop framework: Go backend + C#/XAML UI (WinUI 3 on Windows, Uno Skia elsewhere). The UI runs the backend as a child process over stdin/stdout. Pre-release; only Windows x64 WinUI 3 has been run.
+> Desktop framework: Go backend + C#/XAML UI (WinUI 3 on Windows, Uno Skia elsewhere). The UI runs the backend as a child process over stdin/stdout. Pre-release; tested on Windows x64 (WinUI 3), partly on Linux x64 under WSL, never on macOS.
 
 ## Project layout
 floe.json, backend/ (Go), frontend/ (XAML, C#), frontend/Generated/Backend.g.cs (never edit).

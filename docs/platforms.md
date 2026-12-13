@@ -3,12 +3,17 @@ title: Platform support
 ---
 # Platform support
 
-| | Windows x64 WinUI 3 | Windows Skia | Linux | macOS |
+| | Windows x64 WinUI 3 | Windows Skia | Linux x64 | macOS |
 |---|---|---|---|---|
-| Release build | Done | Done | Not tried there | Not tried there |
-| Run: calls, events, second window, message dialog | Done | Not tried | Not tried | Not tried |
-| File and folder dialogs | Not tried | Not tried | Not tried | Not tried |
+| Release build | Done | Done | Done (from Windows) | Not tried |
+| Start, calls, events | Done | Not tried | Done (Ubuntu 24.04 under WSL) | Not tried |
+| Second window | Done | Not tried | Seen | Not tried |
+| Message dialog | Done | Not tried | Not tried | Not tried |
+| File and folder dialogs | Done | Not tried | Not tried | Not tried |
 | `floe dev` backend hot swap | Done | Not tried | Not tried | Not tried |
+| Delve attach and breakpoint | Done | Not tried | Not tried | Not tried |
+
+Linux has been run only under WSL, not on a Linux desktop.
 
 arm64 targets are untried. Linux and macOS use Uno Platform's Skia renderer, which draws its own controls; they are not GTK or SwiftUI controls.
 

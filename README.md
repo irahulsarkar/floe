@@ -38,7 +38,8 @@ cd ../Inventory && ../floe/bin/floe dev
 |---|---|
 | Windows x64 (WinUI 3) | Built and run |
 | Windows (Skia renderer) | Builds; not run |
-| Linux, macOS (Skia renderer) | Not yet built or run on those systems |
+| Linux x64 (Skia renderer) | Built on Windows; starts and runs under WSL Ubuntu. Dialogs untried |
+| macOS (Skia renderer) | Not yet built or run |
 
 Floe is pre-release: there is no tagged version and the API may change. See [platform support](docs/platforms.md).
 
